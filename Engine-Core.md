@@ -44,6 +44,49 @@ Holds every created context and its state to reduce number of state changes.
 
 ***
 
+Creates a window and its associated context.
 
+Window hints:
+* Resizable - specifies whether the windowed mode window will be resizable by the user.
+* Visible   - specifies whether the windowed mode window will be initially visible.
+* Decorated - specifies whether the windowed mode window will have window decorations.
+* Focused   - specifies whether the windowed mode window will be given input focus when created.
+* AutoIconify - specifies whether the full screen window will automatically iconify and restore the previous video mode on input focus loss.
+* Maximized - specifies whether the windowed mode window will be maximized when created.
+* Samples - specifies the desired number of samples to use for multisampling.
+
+#### `Context(std::string_view title, glm::uvec2 size, const WindowHints& hints = WindowHints{});`
+> Constructs window with specified window title, window size and hints described above.
+#### `Context(std::string_view title, glm::uvec2 size, const Context& shared, const WindowHints& hints = WindowHints{});`
+> Constructs window with shared context resources. Used by threaded asset loader.
+
+#### `void makeCurrent() const noexcept;`
+> Makes the context current for the current thread.
+#### `void swapBuffers() const noexcept;`
+> Swaps the front and back buffers.
+#### `void pollEvents() const noexcept;`
+> Processes event queue events.
+
+
+#### `void setSwapInterval(GLuint interval) const noexcept;`
+> Sets the swap interval.
+#### `void setWindowShouldClose(bool value) const noexcept;`
+> Sets the close flag of the specified window.
+#### `void setWindowIcon(GLFWimage icon) const noexcept;`
+> Sets the icon for the specified window.
+#### `void setCursorMode(CursorMode mode) const noexcept;`
+> Sets the cursor mode.
+#### `void setCursor(GLFWimage cursor) const;`
+> Sets the cursor icon.
+#### `void setWindowSize(glm::uvec2 size) noexcept;`
+> Resizes the window.
+#### `void setAspectRatio(glm::uvec2 ratio) noexcept;`
+> Sets the aspect ratio.
+#### `void setFullscreen(bool value) noexcept;`
+> Sets fullscreen.
+#### `void setWindowPos(glm::uvec2 pos) const noexcept;`
+> Sets window position.
+#### `bool shouldClose() const noexcept;`
+> Returns close flag of the window.
 * ### ContextEventObserver
 
