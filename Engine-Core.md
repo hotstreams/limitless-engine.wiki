@@ -1,0 +1,1 @@
+This page describes core OpenGL RAII wrapper classes that provide basic functionality.
