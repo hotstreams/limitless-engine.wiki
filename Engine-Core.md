@@ -88,5 +88,41 @@ Window hints:
 > Sets window position.
 #### `bool shouldClose() const noexcept;`
 > Returns close flag of the window.
+
+#### `void iconify() const noexcept;`
+#### `void restore() const noexcept;`
+> Iconifies/Restores the window.
+#### `void hide() const noexcept;`
+#### `void show() const noexcept;`
+> Hides/Shows the window.
+#### `void focus() const noexcept;`
+> Makes window focused.
+
+#### `glm::uvec2 getSize() const noexcept;`
+#### `glm::vec2 getCursorPos() const noexcept;`
+#### `bool isFocused() const noexcept;`
+> Returns specified window parameters.
+
 * ### ContextEventObserver
 
+Creates a context with window event observers.
+
+Available event observers: 
+* FramebufferObserver
+* MouseClickObserver
+* MouseMoveObserver
+* KeyObserver
+* ScrollObserver
+
+#### `void registerObserver(Observer* obs);`
+> Registers the observer to window.
+#### `void unregisterObserver(Observer* obs);`
+> Removes the observer from window observers.
+
+#### `InputState getKey(int key) const noexcept;`
+#### `bool isPressed(int key) const noexcept;`
+> Allows to get InputState for specified key.
+
+MouseButton: Left, Right, Middle;
+InputState: Released, Pressed, Repeat;
+Modifier: Shift, Control, Alt, Super, CapsLock, NumLock;
