@@ -136,6 +136,6 @@ Available event observers:
 #### `bool isPressed(int key) const noexcept;`
 > Allows to get InputState for specified key.
 
-MouseButton: Left, Right, Middle;
-InputState: Released, Pressed, Repeat;
-Modifier: Shift, Control, Alt, Super, CapsLock, NumLock;
+#### MouseButton: Left, Right, Middle;
+#### InputState: Released, Pressed, Repeat;
+#### Modifier: Shift, Control, Alt, Super, CapsLock, NumLock;
