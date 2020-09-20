@@ -277,3 +277,41 @@ The buffer used for round-robin data store updates that allows to avoid sync obj
 #### `const std::variant<MutableAccess, ImmutableAccess>& getAccess() const noexcept;`
 > Gets specified buffer parameters.
 
+* ## VertexArray
+
+Object that stores all of the state needed to supply vertex data.
+
+#### VertexAttribute
+
+Describes where an attribute gets its array data from and defines how to interpret that data.
+
+```
+struct VertexAttribute {
+    GLint size; **Specifies the number of components per vertex attribute. Must be 1, 2, 3, 4.**
+    GLenum type; **Specifies the data type of each component in the array.**
+    GLboolean normalized; **Specifies whether fixed-point data values should be normalized or directly accessed.**
+    GLsizei stride; **Specifies the byte offset between consecutive generic vertex attributes.**
+    const GLvoid* pointer; **Specifies a offset of the first component of the first generic vertex attribute.**
+    Buffer& buffer;  **Specified the buffer where an attribute gets its data from.**
+};
+```
+
+#### `VertexArray& operator<<(const VertexAttribute& attribute) noexcept;`
+> Specifies attribute that should be at **current** index. Increases index by one. Default value is zero.
+
+#### `VertexArray& operator<<(const Buffer& element_buffer) noexcept;`
+> Specifies Element Buffer that will be used as source for indexed drawing.
+
+#### `void bind() const noexcept;`
+> Binds vertex array to current thread context.
+
+```
+void enableAttribute(GLuint index) const noexcept;
+void disableAttribute(GLuint index) const noexcept;
+```
+> Enables or disables attribute at specified index.
+
+#### `GLuint getId() const noexcept;`
+> Gets vertex array id.
+
+
