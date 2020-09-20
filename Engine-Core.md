@@ -352,49 +352,39 @@ There are a number of different types:
 
 #### There are three types of texture
 * StateTexture
+
 StateTexture uses context state for functionality.
 * NamedTexture
+
 NamedTexture uses DSA(Direct State Access) for functionality. Requires _GL_ARB_direct_state_access_.
 * BindlessTexture
+
 BindlessTexture does not use context state for functionality. Requires _GL_ARB_bindless_texture_.
 
-
-#### Mutable texture creation
-```
-StateTexture(Type target, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const void* data);
-NamedTexture(Type target, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const void* data);
-```
+### Mutable texture creation
+#### `StateTexture(Type target, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const void* data);`
+#### `NamedTexture(Type target, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const void* data);`
 > Creates 2D texture with specified parameters.
 
-```
-StateTexture(Type target, InternalFormat internal, glm::uvec3 size, Format format, DataType data_type, const void* data);
-NamedTexture(Type target, InternalFormat internal, glm::uvec3 size, Format format, DataType data_type, const void* data = nullptr);
-```
+#### `StateTexture(Type target, InternalFormat internal, glm::uvec3 size, Format format, DataType data_type, const void* data);`
+#### `NamedTexture(Type target, InternalFormat internal, glm::uvec3 size, Format format, DataType data_type, const void* data);`
 > Creates 3D texture / 2D texture array / empty cubemap array
 
-```
-StateTexture(Type target, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const std::array<void*, 6>& data);
-NamedTexture(Type target, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const std::array<void*, 6>& data);
-```
+#### `StateTexture(Type target, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const std::array<void*, 6>& data);`
+#### `NamedTexture(Type target, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const std::array<void*, 6>& data);`
 > Creates cubemap texture.
 
-#### Immutable texture creation
-```
-StateTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const void* data);
-NamedTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const void* data);
-```
+### Immutable texture creation
+#### `StateTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const void* data);`
+#### `NamedTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const void* data);`
 > Creates immutable 2D texture with specified number of mipmap levels.
 
-```
-StateTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec3 size, Format format, DataType data_type, const void* data);
-NamedTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec3 size, Format format, DataType data_type, const void* data = nullptr);
-```
+#### `StateTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec3 size, Format format, DataType data_type, const void* data);`
+#### `NamedTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec3 size, Format format, DataType data_type, const void* data);`
 > Creates immutable 3D texture / 2D texture array / empty cubemap array with specified number of mipmap levels.
 
-```
-StateTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const std::array<void*, 6>& data);
-NamedTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const std::array<void*, 6>& data);
-```
+#### `StateTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const std::array<void*, 6>& data);`
+#### `NamedTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const std::array<void*, 6>& data);`
 > Creates immutable cubemap texture with specified number of mipmap levels.
 
 #### `NamedTexture(Type target, uint8_t samples, InternalFormat internal, glm::uvec2 size, bool immutable = false);`
@@ -425,6 +415,51 @@ glm::uvec3 getSize() const noexcept override;
 ```
 > Gets texture parameters.
 
+* ## Framebuffer
+
+Framebuffer is a render target that contains images for render operations.
+
+### FramebufferAttachment
+* Depth
+* Stencil
+* DepthStencil
+* Color0-7
+> Specifies location that texture can be attached to.
+
+### TextureAttachment
+>> Contains FramebufferAttachment, texture itself and optional layer-level.
+
+#### `Framebuffer() noexcept;`
+> Creates empty framebuffer.
+
+#### `Framebuffer(ContextEventObserver &context) noexcept;`
+> Creates empty framebuffer that automatically resizes contained texture attachments on resize callback.
+
+#### `Framebuffer& operator<<(const TextureAttachment &attachment) noexcept;`
+> Adds texture attachment to the framebuffer.
+
+#### `void checkStatus();`
+> Checks status of the framebuffer. If there are any errors, throws _incomplete_framebuffer_ exception.
+
+#### `void clear() noexcept;`
+> Clears the framebuffer.
+
+#### `void bind() noexcept;`
+#### `void unbind() noexcept;`
+> Binds/Unbinds the framebuffer.
+
+#### `void drawBuffers(const std::vector<FramebufferAttachment>& a) noexcept;`
+#### `void drawBuffer(FramebufferAttachment a) noexcept;`
+> Specifies buffers where the framebuffer draws to.
+
+#### `const TextureAttachment& get(FramebufferAttachment attachment) const;`
+> Gets specified texture attachment.
+
+#### `void specifyLayer(FramebufferAttachment attachment, uint32_t layer);`
+> Specifies texture attachment layer where the framebuffer draws to.
+
+#### `static void bindDefault() noexcept;`
+> Binds default framebuffer.
 
 
 
