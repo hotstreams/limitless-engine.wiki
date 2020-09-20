@@ -5,7 +5,7 @@
 * [ContextState](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ContextState)
 * [ContextEventObserver](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ContextEventObserver)
 * [Shader](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#Shader)
-* [ShaderCompiler] (https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ShaderCompiler)
+* [ShaderCompiler](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ShaderCompiler)
 * [Buffer](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#Buffer)
 * [VertexArray](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#VertexArray)
 * [Texture](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#Texture)
