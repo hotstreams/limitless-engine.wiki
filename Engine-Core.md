@@ -5,12 +5,13 @@
 * [ContextState](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ContextState)
 * [ContextEventObserver](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ContextEventObserver)
 * [Shader](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#Shader)
-* [ShaderProgram](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ShaderProgram)
+* [ShaderCompiler] (https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ShaderCompiler)
 * [Buffer](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#Buffer)
 * [VertexArray](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#VertexArray)
 * [Texture](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#Texture)
 * [Framebuffer](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#Framebuffer)
 * [Uniform](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#Uniform)
+* [ShaderProgram](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ShaderProgram)
 ***
 
 * ### ContextInitializer
@@ -18,13 +19,13 @@
 
 1. Initializes GLFW&GLEW on first Context creation
 2. Stores hardware GPU limitations (extension list, shader limits)
-3. Terminates GLFW if there're no contexts anymore
+3. Terminates GLFW if there are no contexts anymore
    
 ####  `static void printExtensions() noexcept;` 
 > Writes supported extensions to **extensions.txt** file. 
 
 ####  `static bool isExtensionSupported(std::string_view name) noexcept;`
-> Checks if **name** extension's supported.
+> Checks if **name** extension is supported.
 * ### ContextState
 ***
 
@@ -117,6 +118,8 @@ Window hints:
 > Returns specified window parameters.
 
 * ### ContextEventObserver
+***
+
 
 Creates a context with window event observers.
 
@@ -139,3 +142,48 @@ Available event observers:
 #### MouseButton: Left, Right, Middle;
 #### InputState: Released, Pressed, Repeat;
 #### Modifier: Shift, Control, Alt, Super, CapsLock, NumLock;
+
+* ### Shader
+***
+
+Class that manages GLSL code of specified shader type.
+
+Supports include directive in GLSL file. Usage: **#include "filename"** - includes text of _filename_ file in shaders directory.
+
+#### `Shader(fs::path path, Type type);`
+> Loads GLSL code at specified path and manipulates this. Throws **shader_file_not_found** exception if no such file exists.
+Replaces:
+* **GraphicsEngine::GLSL_VERSION** to version specified in ContextInitializer class.
+* **GraphicsEngine::Extensions** to supported and used extensions for rendering.
+* **All include directives**
+
+#### `const auto& getId() const noexcept;`
+> Returns its shader id.
+
+#### `void replaceKey(const std::string& key, const std::string& value) noexcept;`
+> Replaces all entries of **key** with **value** in shader code.
+
+#### `void compile() const;`
+> Compiles shader. If there are any errors occured, throws **shader_compilation_error** exception and outputs log&sourcecode to _shader_compilation_error _file.
+
+* ### ShaderCompiler
+***
+
+Compiles and links shader program from specifed shaders.
+
+#### `ShaderCompiler& operator<<(Shader&& shader) noexcept;`
+> Specifies shader that should be linked to program. Takes ownership of the shader.
+
+#### `std::shared_ptr<ShaderProgram> compile();` 
+> Attaches shaders and links program. Returns shared pointer to ShaderProgram. Throws **shader_linking_error** on linking errors.
+
+#### `std::shared_ptr<ShaderProgram> compile(const fs::path& path, const ShaderAction& actions = ShaderAction{});`
+> Tries to build a whole shader program from specified path. Searches each shader type from specified file extensions described below:
+* ".vs" vertex shader
+* ".tcs" tesselation control shader
+* ".tes" tesselation evaluation shader
+* ".gs" geometry shader
+* ".fs" fragment shader
+* ".cs" compute shader
+
+>In addition may execute required **ShaderAction**s on each found shader. **ShaderAction** is `std::function<void(Shader&)>`.
