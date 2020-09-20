@@ -178,7 +178,7 @@ Compiles and links shader program from specifed shaders.
 > Attaches shaders and links program. Returns shared pointer to ShaderProgram. Throws **shader_linking_error** on linking errors.
 
 #### `std::shared_ptr<ShaderProgram> compile(const fs::path& path, const ShaderAction& actions = ShaderAction{});`
-> Tries to build a whole shader program from specified path. Searches each shader type from specified file extensions described below:
+> Tries to build a whole shader program from specified path. Searches each shader type using file extensions described below:
 * ".vs" vertex shader
 * ".tcs" tesselation control shader
 * ".tes" tesselation evaluation shader
