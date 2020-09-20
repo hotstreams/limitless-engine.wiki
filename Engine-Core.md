@@ -461,5 +461,37 @@ Framebuffer is a render target that contains images for render operations.
 #### `static void bindDefault() noexcept;`
 > Binds default framebuffer.
 
+* ## Uniform
+
+Uniforms is a shader variables contained in shader program.
+
+#### `const auto& getType() const noexcept;`
+> Gets UniformType. Can be Value or Sampler.
+
+#### `const auto& getValueType() const noexcept;`
+> Gets UniformValueType contained by uniform.
+
+### UniformValue
+
+UniformValue is a template class that contains value.
+
+#### `UniformValue(std::string name, const T& value) noexcept;`
+>> Creates UniformValue with shader _name_ and _value_.
+
+#### `const auto& getValue() const noexcept;`
+#### `void setValue(const T& val) noexcept;`
+> Getter/Setter for contained value.
+
+### UniformSampler
+
+UniformSampler is a shader uniform that containes texture as well as its bound texture unit.
+
+#### `UniformSampler(std::string name, std::shared_ptr<Texture> sampler) noexcept;`
+> Creates uniform sampler with _name_ and _texture_.
+
+#### `const auto& getSampler() const noexcept;`
+#### `void setSampler(const std::shared_ptr<Texture>& texture) noexcept;`
+> Getter/Setter for sampler.
+
 
 
