@@ -314,4 +314,117 @@ void disableAttribute(GLuint index) const noexcept;
 #### `GLuint getId() const noexcept;`
 > Gets vertex array id.
 
+* ## Texture
+
+Object that contains one or more images that all have the same image format.
+
+#### Type
+
+There are a number of different types:
+* Tex2D
+* Tex3D
+* CubeMap
+* Tex2DArray
+* TexCubeMapArray
+* Tex2DMS
+
+#### InternalFormat
+* Depth
+* Depth16/32/32F
+* R/G/B
+* RGB8/16/16F/32/32F
+
+#### Format
+* DepthComponent
+* StencilIndex
+* DepthStencil
+* Red/Green/Blue
+* RG/RGB/RGBA
+
+#### DataType
+* Unsigned Byte
+* Byte
+* Unsigned short
+* Short
+* Unsigned int
+* Int
+* Float
+
+#### There are three types of texture
+* StateTexture
+StateTexture uses context state for functionality.
+* NamedTexture
+NamedTexture uses DSA(Direct State Access) for functionality. Requires _GL_ARB_direct_state_access_.
+* BindlessTexture
+BindlessTexture does not use context state for functionality. Requires _GL_ARB_bindless_texture_.
+
+
+#### Mutable texture creation
+```
+StateTexture(Type target, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const void* data);
+NamedTexture(Type target, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const void* data);
+```
+> Creates 2D texture with specified parameters.
+
+```
+StateTexture(Type target, InternalFormat internal, glm::uvec3 size, Format format, DataType data_type, const void* data);
+NamedTexture(Type target, InternalFormat internal, glm::uvec3 size, Format format, DataType data_type, const void* data = nullptr);
+```
+> Creates 3D texture / 2D texture array / empty cubemap array
+
+```
+StateTexture(Type target, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const std::array<void*, 6>& data);
+NamedTexture(Type target, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const std::array<void*, 6>& data);
+```
+> Creates cubemap texture.
+
+#### Immutable texture creation
+```
+StateTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const void* data);
+NamedTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const void* data);
+```
+> Creates immutable 2D texture with specified number of mipmap levels.
+
+```
+StateTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec3 size, Format format, DataType data_type, const void* data);
+NamedTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec3 size, Format format, DataType data_type, const void* data = nullptr);
+```
+> Creates immutable 3D texture / 2D texture array / empty cubemap array with specified number of mipmap levels.
+
+```
+StateTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const std::array<void*, 6>& data);
+NamedTexture(Type target, GLsizei levels, InternalFormat internal, glm::uvec2 size, Format format, DataType data_type, const std::array<void*, 6>& data);
+```
+> Creates immutable cubemap texture with specified number of mipmap levels.
+
+#### `NamedTexture(Type target, uint8_t samples, InternalFormat internal, glm::uvec2 size, bool immutable = false);`
+> Creates multisampled 2D texture.
+
+
+#### `void bind(GLuint index) const noexcept;`
+> Binds the texture to index texture unit.
+
+#### `void resize(glm::uvec3 size) override;`
+> Resizes the texture.
+
+#### `void generateMipMap() const noexcept;`
+> Generates mipmap levels for mutable texture.
+
+```
+StateTexture& operator<<(const TexParameter<GLint>& param) noexcept;
+StateTexture& operator<<(const TexParameter<GLfloat>& param) noexcept;
+StateTexture& operator<<(const TexParameter<GLint*>& param) noexcept;
+StateTexture& operator<<(const TexParameter<GLfloat*>& param) noexcept;
+```
+> Sets the specified texture parameters.
+
+```
+GLuint getId() const noexcept override;
+Type getType() const noexcept override;
+glm::uvec3 getSize() const noexcept override;
+```
+> Gets texture parameters.
+
+
+
 
