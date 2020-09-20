@@ -1,6 +1,6 @@
 # This page describes core OpenGL RAII wrapper classes that provide basic functionality.
 
-## Classes
+# Classes
 * [ContextInitializer](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ContextInitializer)
 * [ContextState](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ContextState)
 * [ContextEventObserver](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ContextEventObserver)
@@ -14,7 +14,7 @@
 * [ShaderProgram](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ShaderProgram)
 ***
 
-* ### ContextInitializer
+* ## ContextInitializer
 ***
 
 1. Initializes GLFW&GLEW on first Context creation
@@ -26,7 +26,7 @@
 
 ####  `static bool isExtensionSupported(std::string_view name) noexcept;`
 > Checks if **name** extension is supported.
-* ### ContextState
+* ## ContextState
 ***
 
 Holds every created context and its state to reduce number of state changes.
@@ -54,7 +54,7 @@ Holds every created context and its state to reduce number of state changes.
 > Define front- and back-facing polygons.
 #### `void setPolygonMode(FrontFace face, PolygonMode mode) noexcept;`
 > Select a polygon rasterization mode.
-* ### Context
+* ## Context
 
 ***
 
@@ -117,7 +117,7 @@ Window hints:
 #### `bool isFocused() const noexcept;`
 > Returns specified window parameters.
 
-* ### ContextEventObserver
+* ## ContextEventObserver
 ***
 
 
@@ -143,7 +143,7 @@ Available event observers:
 #### InputState: Released, Pressed, Repeat;
 #### Modifier: Shift, Control, Alt, Super, CapsLock, NumLock;
 
-* ### Shader
+* ## Shader
 ***
 
 Class that manages GLSL code of specified shader type.
@@ -166,10 +166,10 @@ Replaces:
 #### `void compile() const;`
 > Compiles shader. If there are any errors occured, throws **shader_compilation_error** exception and outputs log&sourcecode to _shader_compilation_error _file.
 
-* ### ShaderCompiler
+* ## ShaderCompiler
 ***
 
-Compiles and links shader program from specifed shaders.
+Compiles and links shader program from specified shaders.
 
 #### `ShaderCompiler& operator<<(Shader&& shader) noexcept;`
 > Specifies shader that should be linked to program. Takes ownership of the shader.
@@ -187,3 +187,104 @@ Compiles and links shader program from specifed shaders.
 * ".cs" compute shader
 
 >In addition may execute required **ShaderAction**s on each found shader. **ShaderAction** is `std::function<void(Shader&)>`.
+
+* ## Buffer
+
+***
+
+OpenGL object that stores an array of unformatted memory allocated by context.
+
+#### General use: **Buffer::Type**
+* **Array** The buffer will be used as a source for vertex data.
+* **Element** The buffer will be used as a source for indexed rendering commands.
+* **Uniform** _**Indexed buffer**_. The Buffer Object will be used to store uniform data. Can be used to share uniforms between different programs, as well as quickly change between sets of uniforms for the same program object. 
+* **ShaderStorage**  _**Indexed buffer**_. A lot like Uniform buffer. Can be used to store and retrieve data. Requires _GL_ARB_shader_storage_buffer_object_ extension.
+* **AtomicCounter** _**Indexed buffer**_. Storage for atomic counters. Requires _ARB_shader_atomic_counters_ extension.
+* **IndirectDraw** The buffer will be used as the source for the indirect data when performing indirect rendering.
+* **IndirectDispatch** The buffer will be used as the source for indirect compute dispatch operations. Requires _GL_ARB_compute_shader_ extension.
+
+### Usage: **Buffer::Usage** for mutable buffer. Actually, this is just hints for server side used as coombination.
+Based on action:
+* Read
+* Draw
+* Copy
+
+Based on frequency:
+* Static
+* Dynamic
+* Stream
+
+### Storage: **Buffer::Storage** for immutable buffer. Requires _GL_ARB_buffer_storage_ extension. Specifies the intended usage of the buffer's data store.
+* Static No further data updates.
+* Dynamic The contents of the data store may be updated after creation.
+* Client A hint that the buffer object's data should be stored in client memory.
+* DynamicWrite The data store may be mapped for write access.
+* DynamicPersistenceWrite The pointer to the data store remains valid so long as the data store is mapped.
+* DynamicCoherentWrite Data written to the store by either the client or server will be immediately visible to the other one.
+
+### Access for mutable buffer. **Buffer::MutableAccess**
+* None Access to data is not required.
+* Write Buffer will be possible to write to.
+* WriteOrphaning Buffer will be possible to write to by using orphaning method.
+* WriteUnsync Unsychronized access to write.
+
+### Access for immutable buffer. **Buffer::ImmutableAccess** 
+* None Access to data is not required.
+* WritePersistence Buffer may be used for persistence writes.
+* WriteCoherent Buffer may be used for coherent writes.
+
+There are three types of buffer that can be used: 
+* StateBuffer 
+Simple buffer that uses context state while performing buffer-commands. Requires no extensions.
+* NamedBuffer
+The Buffer uses DSA(Direct State Access) to perform buffer-commands, requires no state changes but _GL_ARB_direct_state_access_ is needed.
+* TripleBuffer
+The buffer used for round-robin data store updates that allows to avoid sync object stalls.
+
+### `StateBuffer(Type target, size_t size, const void* data, Usage usage, MutableAccess access) noexcept;`
+### `NamedBuffer(Type target, size_t size, const void* data, Usage usage, MutableAccess access) noexcept;`
+> Creates mutable buffer that stores data specified by _size _and _data_.
+
+### `StateBuffer(Type target, size_t size, const void* data, Storage usage, ImmutableAccess access);`
+### `NamedBuffer(Type target, size_t size, const void* data, Storage usage, ImmutableAccess access);`
+> Creates immutable buffer that stores data specified by _size _and _data_.
+
+### `void bind() const noexcept;`
+> Binds the buffer to current thread context.
+
+### `void bindAs(Type target) const noexcept;`
+> Binds the buffer to current thread context using specified target as bind point.
+
+### `void bindBase(GLuint index) const noexcept;`
+> Binds the buffer to current thread context indexed binding point. Widly used by Indexed buffers.
+
+### `void bindBaseAs(Type target, GLuint index) const noexcept;`
+> Binds the buffer to current thread context indexed binding point using specified target.
+
+### `void bindBufferRange(GLuint index, GLintptr offset) const noexcept;`
+### `void bindBufferRangeAs(Type target, GLuint index, GLintptr offset) const noexcept;`
+> As functions above, just binds only part of the buffer.
+
+### `void clearSubData(GLenum internalformat, GLintptr offset, GLsizeiptr size, GLenum format, GLenum type, const void* data) const noexcept;`
+### `void clearData(GLenum internalformat, GLenum format, GLenum type, const void* data) const noexcept override;`
+> Clears the buffer data with fixed value.
+
+### `void bufferSubData(GLintptr offset, size_t sub_size, const void* data) const noexcept;`
+> Updates the buffer subset.
+
+### `void mapData(const void* data, size_t data_size);`
+> Updates the buffer using mapping pointer, avoids one copying.
+
+### `void fence() noexcept;`
+> Creates fence sync object if access is either WriteUnsync or Persistence/Coherent mapping. Indicates that previous commands are finished. Should be used with _Unsync/Persistent/Coherent mapping_ to prevent unpredictable results.
+
+### `void waitFence() noexcept;`
+> Waits for sync object if it exists.
+
+### `GLuint getId() const noexcept;`
+### `Type getType() const noexcept;`
+### `size_t getSize() const noexcept;`
+### `const std::variant<Usage, Storage>& getUsageFlags() const noexcept;`
+### `const std::variant<MutableAccess, ImmutableAccess>& getAccess() const noexcept;`
+> Gets specified buffer parameters.
+
