@@ -12,10 +12,8 @@
 * [Framebuffer](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#Framebuffer)
 * [Uniform](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#Uniform)
 * [ShaderProgram](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core#ShaderProgram)
-***
 
 * ## ContextInitializer
-***
 
 1. Initializes GLFW&GLEW on first Context creation
 2. Stores hardware GPU limitations (extension list, shader limits)
@@ -27,7 +25,6 @@
 ####  `static bool isExtensionSupported(std::string_view name) noexcept;`
 > Checks if **name** extension is supported.
 * ## ContextState
-***
 
 Holds every created context and its state to reduce number of state changes.
 
@@ -55,8 +52,6 @@ Holds every created context and its state to reduce number of state changes.
 #### `void setPolygonMode(FrontFace face, PolygonMode mode) noexcept;`
 > Select a polygon rasterization mode.
 * ## Context
-
-***
 
 Creates a window and its associated context.
 
@@ -118,8 +113,6 @@ Window hints:
 > Returns specified window parameters.
 
 * ## ContextEventObserver
-***
-
 
 Creates a context with window event observers.
 
@@ -144,7 +137,6 @@ Available event observers:
 #### Modifier: Shift, Control, Alt, Super, CapsLock, NumLock;
 
 * ## Shader
-***
 
 Class that manages GLSL code of specified shader type.
 
@@ -167,7 +159,6 @@ Replaces:
 > Compiles shader. If there are any errors occured, throws **shader_compilation_error** exception and outputs log&sourcecode to _shader_compilation_error _file.
 
 * ## ShaderCompiler
-***
 
 Compiles and links shader program from specified shaders.
 
@@ -190,8 +181,6 @@ Compiles and links shader program from specified shaders.
 
 * ## Buffer
 
-***
-
 OpenGL object that stores an array of unformatted memory allocated by context.
 
 #### General use: **Buffer::Type**
@@ -203,7 +192,7 @@ OpenGL object that stores an array of unformatted memory allocated by context.
 * **IndirectDraw** The buffer will be used as the source for the indirect data when performing indirect rendering.
 * **IndirectDispatch** The buffer will be used as the source for indirect compute dispatch operations. Requires _GL_ARB_compute_shader_ extension.
 
-### Usage: **Buffer::Usage** for mutable buffer. Actually, this is just hints for server side used as coombination.
+#### Usage: **Buffer::Usage** for mutable buffer. Actually, this is just hints for server side used as coombination.
 Based on action:
 * Read
 * Draw
@@ -214,7 +203,7 @@ Based on frequency:
 * Dynamic
 * Stream
 
-### Storage: **Buffer::Storage** for immutable buffer. Requires _GL_ARB_buffer_storage_ extension. Specifies the intended usage of the buffer's data store.
+#### Storage: **Buffer::Storage** for immutable buffer. Requires _GL_ARB_buffer_storage_ extension. Specifies the intended usage of the buffer's data store.
 * Static No further data updates.
 * Dynamic The contents of the data store may be updated after creation.
 * Client A hint that the buffer object's data should be stored in client memory.
@@ -222,18 +211,18 @@ Based on frequency:
 * DynamicPersistenceWrite The pointer to the data store remains valid so long as the data store is mapped.
 * DynamicCoherentWrite Data written to the store by either the client or server will be immediately visible to the other one.
 
-### Access for mutable buffer. **Buffer::MutableAccess**
+#### Access for mutable buffer. **Buffer::MutableAccess**
 * None Access to data is not required.
 * Write Buffer will be possible to write to.
 * WriteOrphaning Buffer will be possible to write to by using orphaning method.
 * WriteUnsync Unsychronized access to write.
 
-### Access for immutable buffer. **Buffer::ImmutableAccess** 
+#### Access for immutable buffer. **Buffer::ImmutableAccess** 
 * None Access to data is not required.
 * WritePersistence Buffer may be used for persistence writes.
 * WriteCoherent Buffer may be used for coherent writes.
 
-There are three types of buffer that can be used: 
+#### There are three types of buffer that can be used: 
 * StateBuffer 
 Simple buffer that uses context state while performing buffer-commands. Requires no extensions.
 * NamedBuffer
@@ -241,50 +230,50 @@ The Buffer uses DSA(Direct State Access) to perform buffer-commands, requires no
 * TripleBuffer
 The buffer used for round-robin data store updates that allows to avoid sync object stalls.
 
-### `StateBuffer(Type target, size_t size, const void* data, Usage usage, MutableAccess access) noexcept;`
-### `NamedBuffer(Type target, size_t size, const void* data, Usage usage, MutableAccess access) noexcept;`
+#### `StateBuffer(Type target, size_t size, const void* data, Usage usage, MutableAccess access) noexcept;`
+#### `NamedBuffer(Type target, size_t size, const void* data, Usage usage, MutableAccess access) noexcept;`
 > Creates mutable buffer that stores data specified by _size _and _data_.
 
-### `StateBuffer(Type target, size_t size, const void* data, Storage usage, ImmutableAccess access);`
-### `NamedBuffer(Type target, size_t size, const void* data, Storage usage, ImmutableAccess access);`
+#### `StateBuffer(Type target, size_t size, const void* data, Storage usage, ImmutableAccess access);`
+#### `NamedBuffer(Type target, size_t size, const void* data, Storage usage, ImmutableAccess access);`
 > Creates immutable buffer that stores data specified by _size _and _data_.
 
-### `void bind() const noexcept;`
+#### `void bind() const noexcept;`
 > Binds the buffer to current thread context.
 
-### `void bindAs(Type target) const noexcept;`
+#### `void bindAs(Type target) const noexcept;`
 > Binds the buffer to current thread context using specified target as bind point.
 
-### `void bindBase(GLuint index) const noexcept;`
+#### `void bindBase(GLuint index) const noexcept;`
 > Binds the buffer to current thread context indexed binding point. Widly used by Indexed buffers.
 
-### `void bindBaseAs(Type target, GLuint index) const noexcept;`
+#### `void bindBaseAs(Type target, GLuint index) const noexcept;`
 > Binds the buffer to current thread context indexed binding point using specified target.
 
-### `void bindBufferRange(GLuint index, GLintptr offset) const noexcept;`
-### `void bindBufferRangeAs(Type target, GLuint index, GLintptr offset) const noexcept;`
+#### `void bindBufferRange(GLuint index, GLintptr offset) const noexcept;`
+#### `void bindBufferRangeAs(Type target, GLuint index, GLintptr offset) const noexcept;`
 > As functions above, just binds only part of the buffer.
 
-### `void clearSubData(GLenum internalformat, GLintptr offset, GLsizeiptr size, GLenum format, GLenum type, const void* data) const noexcept;`
-### `void clearData(GLenum internalformat, GLenum format, GLenum type, const void* data) const noexcept override;`
+#### `void clearSubData(GLenum internalformat, GLintptr offset, GLsizeiptr size, GLenum format, GLenum type, const void* data) const noexcept;`
+#### `void clearData(GLenum internalformat, GLenum format, GLenum type, const void* data) const noexcept override;`
 > Clears the buffer data with fixed value.
 
-### `void bufferSubData(GLintptr offset, size_t sub_size, const void* data) const noexcept;`
+#### `void bufferSubData(GLintptr offset, size_t sub_size, const void* data) const noexcept;`
 > Updates the buffer subset.
 
-### `void mapData(const void* data, size_t data_size);`
+#### `void mapData(const void* data, size_t data_size);`
 > Updates the buffer using mapping pointer, avoids one copying.
 
-### `void fence() noexcept;`
+#### `void fence() noexcept;`
 > Creates fence sync object if access is either WriteUnsync or Persistence/Coherent mapping. Indicates that previous commands are finished. Should be used with _Unsync/Persistent/Coherent mapping_ to prevent unpredictable results.
 
-### `void waitFence() noexcept;`
+#### `void waitFence() noexcept;`
 > Waits for sync object if it exists.
 
-### `GLuint getId() const noexcept;`
-### `Type getType() const noexcept;`
-### `size_t getSize() const noexcept;`
-### `const std::variant<Usage, Storage>& getUsageFlags() const noexcept;`
-### `const std::variant<MutableAccess, ImmutableAccess>& getAccess() const noexcept;`
+#### `GLuint getId() const noexcept;`
+#### `Type getType() const noexcept;`
+#### `size_t getSize() const noexcept;`
+#### `const std::variant<Usage, Storage>& getUsageFlags() const noexcept;`
+#### `const std::variant<MutableAccess, ImmutableAccess>& getAccess() const noexcept;`
 > Gets specified buffer parameters.
 
