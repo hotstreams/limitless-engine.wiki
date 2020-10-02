@@ -42,7 +42,9 @@ Lighting class is contained by [Scene](https://github.com/hotstreams/graphics-en
         glm::vec4 color;
       };
     * # SpotLight
+      Not implemented yet.
 
 * # Static
+  Baking maps is not in the nearest future : /
 
 
