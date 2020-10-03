@@ -1,1 +1,2 @@
+# Camera
 Camera class determines from which point of view and in which direction [Renderer](https://github.com/hotstreams/graphics-engine/wiki/Renderer) renders [Scene](https://github.com/hotstreams/graphics-engine/wiki/Scene).
