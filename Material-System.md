@@ -2,9 +2,9 @@
 
   Material system allows you to create a variety of unique materials.
 
-* [Material]()
-    * [Properties]()
-    * [Blending & Transparency]()
+* [Material](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Material)
+    * [Properties](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Properties)
+    * [Blending & Transparency](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Material)
     * [Shading]()
 * [CustomMaterial]()
     * [Vertex shader code]()
