@@ -4,17 +4,17 @@
 
 * [Material](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Material)
     * [Properties](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Properties)
-    * [Blending & Transparency](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Blending&Transparency)
+    * [Blending & Transparency](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Blending & Transparency)
     * [Shading](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Shading)
 * [CustomMaterial](https://github.com/hotstreams/graphics-engine/wiki/Material-System#CustomMaterial)
-    * [Vertex shader code](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Vertexshadercode)
-    * [Fragment shader code](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Fragmentshadercode)
+    * [Vertex shader code](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Vertex shader code)
+    * [Fragment shader code](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Fragment shader code)
     * [Uniforms](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Uniforms)
 * [Builders](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Builders)
     * [MaterialBuilder](https://github.com/hotstreams/graphics-engine/wiki/Material-System#MaterialBuilder)
     * [CustomMaterialBuilder](https://github.com/hotstreams/graphics-engine/wiki/Material-System#CustomMaterialBuilder)
-* [Material Instance](https://github.com/hotstreams/graphics-engine/wiki/Material-System#MaterialInstance)
-    * [Base Material](https://github.com/hotstreams/graphics-engine/wiki/Material-System#BaseMaterial)
+* [Material Instance](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Material Instance)
+    * [Base Material](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Base Material)
     * [Layers](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Layers)
 
 # Material
