@@ -4,4 +4,4 @@ Welcome to the graphics-engine wiki!
 * [OpenGL Core](https://github.com/hotstreams/graphics-engine/wiki/Engine-Core)
 * [Lighting](https://github.com/hotstreams/graphics-engine/wiki/Lighting)
 * [Material System](https://github.com/hotstreams/graphics-engine/wiki/MaterialSystem)
-* [Particle System](https://github.com/hotstreams/graphics-engine/wiki/MaterialSystem)
+* [Particle System](https://github.com/hotstreams/graphics-engine/wiki/ParticleSystem)
