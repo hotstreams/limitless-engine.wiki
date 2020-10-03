@@ -248,5 +248,66 @@
 
    * ## Uniforms
 
+     Uniforms allow you to add your own custom properties to material shader. In case you want to change color in shader based on time, you need to add time uniform in your custom material and update it.
+
+# Builders
+
+   Builders is used to construct materials.
+
+   * ## MaterialBuilder
+
+     **`MaterialBuilder& add(PropertyType type, std::shared_ptr<Texture> texture);`**
+
+     **`MaterialBuilder& add(PropertyType type, const glm::vec4& value);`**
+ 
+     **`MaterialBuilder& add(PropertyType type, float value);`**
+
+     **`MaterialBuilder& setBlending(Blending blending) noexcept;`**
+
+     **`MaterialBuilder& setShading(Shading shading) noexcept;`**
+
+     > Sets specified parameters.
+
+     ```
+        enum class MaterialShader {
+         Default,
+         Deferred,
+         ForwardPlus,
+         DirectionalShadow,
+         PointShadow,
+         ColorPicker
+        };
+
+        enum class ModelShader {
+         Model,
+         Skeletal,
+         Instanced,
+         SkeletalInstanced,
+        };
+
+        using RequiredMaterialShaders = std::vector<MaterialShader>;
+        using RequiredModelShaders = std::vector<ModelShader>;
+
+   **`std::shared_ptr<Material> build(const std::string& name,
+                                      const RequiredModelShaders& model_shaders = RequiredModelShaders{ ModelShader::Model },
+                                      const RequiredMaterialShaders& material_shaders = RequiredMaterialShaders{ MaterialShader::Default });`**
+   > Builds required shaders for specified model&material types, returns material.
+
+   * ## CustomMaterialBuilder
+
+     **`void addUniform(std::string name, Uniform* uniform);`**
      
+     > Adds uniform to construction material.
+
+     **`void setVertexCode(const std::string& vs_code) noexcept;`**
+
+     **`void setFragmentCode(const std::string& fs_code) noexcept;`**
+
+     > Sets specified code in shaders.
+
+# Material Instance
+
+   * ## Base Material
+
+   * ## Layers
    
