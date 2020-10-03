@@ -74,7 +74,7 @@
 
      Roughness property based on texture.
 
-  ## Blending & Transparency
+  ## Blending&Transparency
    
    Blend Mode describes how the current Material will be blended with others in the background.
 
@@ -305,9 +305,9 @@
 
      > Sets specified code in shaders.
 
-# Material Instance
+# MaterialInstance
 
-   * ## Base Material
+   * ## BaseMaterial
 
    * ## Layers
    
