@@ -4,7 +4,7 @@
 
 * [Material](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Material)
     * [Properties](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Properties)
-    * [Blending & Transparency](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Blending & Transparency)
+    * [Blending & Transparency](https://github.com/hotstreams/graphics-engine/wiki/Material-System#"Blending & Transparency")
     * [Shading](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Shading)
 * [CustomMaterial](https://github.com/hotstreams/graphics-engine/wiki/Material-System#CustomMaterial)
     * [Vertex shader code](https://github.com/hotstreams/graphics-engine/wiki/Material-System#Vertex shader code)
